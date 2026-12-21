@@ -3,6 +3,7 @@ import { config } from './config.js';
 import { findSessionUser, publicUser, requireSession } from './auth-routes.js';
 import { parseAdminUserPatch, parseListQuery, USER_ROLES, USER_STATUSES } from './admin-utils.js';
 import { recordAdminAudit, requestIpHash, requestUserAgent } from './activity.js';
+import { visitRoute } from './visit-route.js';
 
 const noStore = (reply) => reply.header('Cache-Control', 'no-store');
 const isBootstrapAdmin = (email) => config.adminEmails.includes(String(email ?? '').toLowerCase());
@@ -46,8 +47,7 @@ export async function registerAdminRoutes(app) {
   app.post('/api/v1/analytics/visit', {
     config: { rateLimit: { max: 30, timeWindow: '1 minute' } },
   }, async (request, reply) => {
-    const rawPath = String(request.body?.path ?? '/').trim();
-    const path = rawPath.startsWith('/') ? rawPath.replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 255) : '/';
+    const path = visitRoute(request.body?.path);
     let referrerHost = null;
     try {
       const referrer = request.headers.referer ? new URL(request.headers.referer) : null;

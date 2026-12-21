@@ -7,6 +7,7 @@ import { AuthProvider } from './auth/AuthContext.jsx';
 import { PopupProvider } from './components/ui/PopupProvider.jsx';
 import './landing/landing.css';
 import { adminApi } from './admin/adminApi.js';
+import { visitRouteFromHash } from './admin/visitRoute.js';
 
 const EXIT_MS = 720;
 const isDocsRoute = () => /^#\/?docs(?:\/|$)/i.test(window.location.hash);
@@ -47,7 +48,7 @@ export default function Root() {
   }, []);
 
   useEffect(() => {
-    const path = `${window.location.pathname}${window.location.hash || ''}`.slice(0, 255);
+    const path = visitRouteFromHash(window.location.hash);
     adminApi.trackVisit(path).catch(() => {});
   }, []);
 
