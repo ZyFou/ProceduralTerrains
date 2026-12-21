@@ -1,5 +1,5 @@
-// Shared by the browser and the standalone API. Only fixed hash-router
-// labels belong in analytics; never return URL segments supplied by visitors.
+// Keep in sync with src/admin/visitRoute.js. The standalone API must apply
+// this allowlist even when older clients send an unfiltered URL.
 const VISIT_ROUTES = [
   'login', 'register', 'profile', 'community', 'plugins', 'unity',
   'blender', 'admin', 'confidentiality', 'docs',
